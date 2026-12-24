@@ -1,11 +1,14 @@
 package com.shatteredseals;
 
+import com.shatteredseals.blocks.XpCollectorBlock;
+import com.shatteredseals.blocks.entity.XpCollectorBlockEntity;
 import com.shatteredseals.world.ShatteredBiomeRegion;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import terrablender.api.Regions;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.sounds.SoundEvents;
@@ -16,6 +19,10 @@ import java.util.List;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BlockBehaviour;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -45,7 +52,18 @@ public final class ShatteredSeals {
             () -> Ingredient.of(Items.GOLD_INGOT),
             List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(MOD_ID, "archivists_crown"))),
             3.0F, 0.1F));
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, MOD_ID);
+    public static final DeferredHolder<Block, Block> XP_COLLECTOR = BLOCKS.register("xp_collector",
+        () -> new XpCollectorBlock(BlockBehaviour.Properties.of()
+            .strength(3.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
+        DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MOD_ID);
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<XpCollectorBlockEntity>>
+        XP_COLLECTOR_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register("xp_collector",
+            () -> BlockEntityType.Builder.of(XpCollectorBlockEntity::new, XP_COLLECTOR.get()).build(null));
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
+    public static final DeferredItem<BlockItem> XP_COLLECTOR_ITEM =
+        ITEMS.register("xp_collector", () -> new BlockItem(XP_COLLECTOR.get(), new Item.Properties()));
     public static final DeferredItem<Item> SANCTUARY_KEYSTONE =
         ITEMS.registerSimpleItem("sanctuary_keystone", new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> MASK_SMUGGLER_KING =
@@ -68,6 +86,8 @@ public final class ShatteredSeals {
 
     public ShatteredSeals(IEventBus modBus) {
         ARMOR_MATERIALS.register(modBus);
+        BLOCKS.register(modBus);
+        BLOCK_ENTITY_TYPES.register(modBus);
         ITEMS.register(modBus);
         SOUNDS.register(modBus);
         modBus.addListener(this::commonSetup);

@@ -8,5 +8,9 @@
   "key.shatteredseals.open_codex": "Open Adventurer's Codex",
   "key.shatteredseals.toggle_quest_tracker": "Toggle Quest Tracker (L)",
   "item.shatteredseals.sanctuary_keystone": "Warden's Sanctuary Keystone",
-  "item.shatteredseals.archivists_crown": "Archivist's Crown"
+  "item.shatteredseals.archivists_crown": "Archivist's Crown",
+  "block.shatteredseals.xp_collector": "Chunk XP Collector",
+  "item.shatteredseals.xp_collector": "Chunk XP Collector",
+  "message.shatteredseals.xp_collector.empty": "This XP Collector is empty.",
+  "message.shatteredseals.xp_collector.withdrawn": "Withdrew %s XP points from the Chunk XP Collector."
 }
