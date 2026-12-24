@@ -37,13 +37,15 @@ class XpCollectorTests(unittest.TestCase):
         self.assertIn("ExperienceOrb.award(serverLevel, Vec3.atCenterOf(pos), stored)", BLOCK)
         self.assertIn("breakingCollectorReleasesStoredXpAsOrbs", GAMETEST)
 
-    def test_recipe_and_resources_are_valid(self):
+    def test_recipe_advancement_and_resources_are_valid(self):
         recipe = json.loads((ROOT / "src/main/resources/data/shatteredseals/recipe/xp_collector.json").read_text())
         loot = json.loads((ROOT / "src/main/resources/data/shatteredseals/loot_table/blocks/xp_collector.json").read_text())
         state = json.loads((ROOT / "src/main/resources/assets/shatteredseals/blockstates/xp_collector.json").read_text())
+        advancement = json.loads((ROOT / "src/main/resources/data/shatteredseals/advancement/recipes/misc/xp_collector.json").read_text())
         self.assertEqual(recipe["result"]["id"], "shatteredseals:xp_collector")
         self.assertEqual(loot["pools"][0]["entries"][0]["name"], "shatteredseals:xp_collector")
         self.assertEqual(state["variants"][""]["model"], "shatteredseals:block/xp_collector")
+        self.assertEqual(advancement["rewards"]["recipes"], ["shatteredseals:xp_collector"])
         for name in (
             "collectsAcrossItsChunkAndWithdrawsExactXp",
             "respectsChunkBoundaryAndStorageCapacity",

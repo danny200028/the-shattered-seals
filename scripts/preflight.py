@@ -14,6 +14,7 @@ required=[
     'src/main/java/com/shatteredseals/blocks/entity/XpCollectorBlockEntity.java',
     'src/main/java/com/shatteredseals/diagnostics/XpCollectorGameTests.java',
     'src/main/resources/data/shatteredseals/recipe/xp_collector.json',
+    'src/main/resources/data/shatteredseals/advancement/recipes/misc/xp_collector.json',
     'src/main/resources/data/shatteredseals/function/load.mcfunction',
     'src/main/resources/data/shatteredseals/function/progression/tick.mcfunction',
     'src/main/resources/data/shatteredseals/function/talents/buy.mcfunction',
