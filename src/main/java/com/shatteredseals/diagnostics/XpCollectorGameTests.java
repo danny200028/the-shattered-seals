@@ -38,18 +38,21 @@ public final class XpCollectorGameTests {
             minX + 15.5D, pos.getY() + 20.0D, minZ + 15.5D, 37);
         helper.getLevel().addFreshEntity(orb);
 
-        int collected = XpCollectorBlockEntity.collectNearbyOrbs(helper.getLevel(), pos, collector);
-        if (collected != 37 || collector.getStoredXp() != 37 || orb.isAlive()) {
-            helper.fail("The collector did not absorb the far-corner orb in its own chunk");
-            return;
-        }
+        // Wait for the real block-entity ticker, rather than calling its
+        // collection helper directly. This verifies the placed block works.
+        helper.runAfterDelay(25, () -> {
+            if (collector.getStoredXp() != 37 || orb.isAlive()) {
+                helper.fail("The live collector ticker did not absorb the far-corner orb in its chunk");
+                return;
+            }
 
-        int withdrawn = collector.withdrawAll();
-        if (withdrawn != 37 || collector.getStoredXp() != 0) {
-            helper.fail("Withdrawing did not return the exact stored XP points");
-            return;
-        }
-        helper.succeed();
+            int withdrawn = collector.withdrawAll();
+            if (withdrawn != 37 || collector.getStoredXp() != 0) {
+                helper.fail("Withdrawing did not return the exact stored XP points");
+                return;
+            }
+            helper.succeed();
+        });
     }
 
     @GameTest(template = "smugglers_den", timeoutTicks = 80)

@@ -18,4 +18,4 @@ Use four amethyst shards, one emerald, two redstone dust, one hopper and two gol
 
 ## Verification
 
-The NeoForge GameTests cover collection at the far edge of the chunk, horizontal chunk boundaries, capacity overflow, exact withdrawal, block-entity save/reload and recovery of stored XP when the block is broken. Manual client playtesting is still required for recipe-book visibility, placement, interaction feedback and save/reload in a normal world.
+The NeoForge GameTests cover automatic collection at the far edge of the chunk, horizontal chunk boundaries, capacity overflow, exact withdrawal, block-entity save/reload and recovery of stored XP when the block is broken. Manual client playtesting is still required for recipe-book visibility, placement, interaction feedback and save/reload in a normal world.

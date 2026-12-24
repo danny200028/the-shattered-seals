@@ -25,6 +25,7 @@ class XpCollectorTests(unittest.TestCase):
         self.assertIn("isInSameChunk(collectorPos, orb.blockPosition())", ENTITY)
         self.assertIn("collectorPos.getX() >> 4", ENTITY)
         self.assertIn("collectorPos.getZ() >> 4", ENTITY)
+        self.assertIn("helper.runAfterDelay(25", GAMETEST)
 
     def test_storage_is_bounded_persistent_and_withdrawable(self):
         self.assertIn("MAX_STORED_XP = 10_000", ENTITY)
