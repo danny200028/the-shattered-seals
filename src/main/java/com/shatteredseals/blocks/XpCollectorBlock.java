@@ -22,8 +22,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * A chunk-bound XP bank. Empty-hand right-click withdraws the full stored
- * balance; stored XP is released back into the world if the block is broken.
+ * A chunk-bound XP bank. Empty-hand right-click releases the stored XP as
+ * normal orbs so vanilla pickup and Mending behaviour are preserved.
  */
 public final class XpCollectorBlock extends BaseEntityBlock {
     public static final MapCodec<XpCollectorBlock> CODEC = simpleCodec(XpCollectorBlock::new);
@@ -65,7 +65,9 @@ public final class XpCollectorBlock extends BaseEntityBlock {
             serverPlayer.displayClientMessage(
                 Component.translatable("message.shatteredseals.xp_collector.empty"), true);
         } else {
-            serverPlayer.giveExperiencePoints(withdrawn);
+            // Spawn ordinary XP orbs at the player instead of directly adding
+            // points. This keeps vanilla Mending pickup behaviour intact.
+            ExperienceOrb.award(serverPlayer.serverLevel(), serverPlayer.position(), withdrawn);
             serverPlayer.displayClientMessage(
                 Component.translatable("message.shatteredseals.xp_collector.withdrawn", withdrawn), true);
         }

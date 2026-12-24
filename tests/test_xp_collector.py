@@ -31,7 +31,8 @@ class XpCollectorTests(unittest.TestCase):
         self.assertIn('tag.putInt(STORED_XP_TAG, storedXp)', ENTITY)
         self.assertIn("tag.getInt(STORED_XP_TAG)", ENTITY)
         self.assertIn("int withdrawAll()", ENTITY)
-        self.assertIn("giveExperiencePoints(withdrawn)", BLOCK)
+        self.assertIn("ExperienceOrb.award(serverPlayer.serverLevel(), serverPlayer.position(), withdrawn)", BLOCK)
+        self.assertIn("Mending pickup behaviour", BLOCK)
 
     def test_breaking_block_returns_bank_to_world(self):
         self.assertIn("ExperienceOrb.award(serverLevel, Vec3.atCenterOf(pos), stored)", BLOCK)
