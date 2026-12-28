@@ -1,7 +1,7 @@
 name: Build The Shattered Seals 1.1.0
 on:
   push:
-    branches: [main, fix/final-release-blockers]
+    branches: [main, fix/final-release-blockers, feature/sovereign-elytra-endgame]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -53,7 +53,7 @@ jobs:
           set -o pipefail
           gradle --no-daemon build --stacktrace 2>&1 | tee compile-log.txt
       - name: Verify Minecraft GameTests for release
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/sovereign-elytra-endgame')
         shell: bash
         run: |
           set -o pipefail
