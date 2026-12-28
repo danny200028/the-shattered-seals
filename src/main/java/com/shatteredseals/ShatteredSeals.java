@@ -66,6 +66,8 @@ public final class ShatteredSeals {
         ITEMS.register("xp_collector", () -> new BlockItem(XP_COLLECTOR.get(), new Item.Properties()));
     public static final DeferredItem<Item> SANCTUARY_KEYSTONE =
         ITEMS.registerSimpleItem("sanctuary_keystone", new Item.Properties().stacksTo(1));
+    public static final DeferredItem<Item> SOVEREIGN_ESSENCE =
+        ITEMS.registerSimpleItem("sovereign_essence", new Item.Properties().stacksTo(16).fireResistant());
     public static final DeferredItem<Item> MASK_SMUGGLER_KING =
         ITEMS.registerSimpleItem("boss_mask_smuggler_king", new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> MASK_CINDER_WARDEN =
