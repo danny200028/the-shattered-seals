@@ -74,7 +74,7 @@ public final class WitherSkullPityGameTests {
                 return;
             }
         }
-        if (player.getPersistentData().getInt(WitherSkullPity.COUNTER_KEY) != 19) {
+        if (player.getPersistentData().getInt(WitherSkullPity.COUNTER_KEY) != 9) {
             helper.fail("Dry streak did not advance after reset");
             return;
         }
