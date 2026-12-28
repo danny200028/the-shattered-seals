@@ -23,7 +23,7 @@ class WitherSkullPityTests(unittest.TestCase):
                       "new Result(count, false)"):
             self.assertIn(value, RULES)
         for value in ("@GameTestHolder(ShatteredSeals.MOD_ID)",
-                      "twentiethDryPlayerKillGuaranteesExactlyOneSkull",
+                      "tenthDryPlayerKillGuaranteesExactlyOneSkull",
                       "vanillaSkullResetsStreakWithoutDuplicate",
                       "environmentalAndOtherMobDeathsDoNotCount",
                       "player.damageSources().playerAttack(player)",
