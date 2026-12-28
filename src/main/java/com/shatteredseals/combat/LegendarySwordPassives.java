@@ -70,14 +70,12 @@ public final class LegendarySwordPassives {
             Power power = selected;
             ServerLevel level = player.serverLevel();
             long now = level.getGameTime();
-            String cooldown = "SSPassiveCooldown_" + id;
+            String cooldown = "SSPassiveCooldown_" + power.id();
             if (player.getPersistentData().getLong(cooldown) > now) return;
-            if (player.getPersistentData().getLong(cooldown) > now) return;
-            if (!sovereign && player.getRandom().nextFloat() >= power.chance()) return;
             // Reserve the cooldown BEFORE applying secondary damage, to prevent recursion.
             player.getPersistentData().putLong(cooldown, now + power.cooldownTicks());
             trigger(player, target, power.id(), tier);
-            player.getPersistentData().putBoolean("SSPassiveReadyPending_" + id, true);
+            player.getPersistentData().putBoolean("SSPassiveReadyPending_" + power.id(), true);
             player.displayClientMessage(Component.literal(
                 power.name() + " activated! Cooldown started: " + power.cooldownTicks() / 20
                 + " seconds.").withStyle(ChatFormatting.GOLD), false);
