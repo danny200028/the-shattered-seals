@@ -24,7 +24,8 @@ class SovereignFusionTests(unittest.TestCase):
     def test_failed_validation_does_not_consume_inputs(self):
         validate = self.read("fuse_validate.mcfunction")
         self.assertIn("run tellraw @s", validate)
-        self.assertNotIn("run clear @s", validate)
+        self.assertNotIn("] 1", validate)
+        self.assertIn("run clear @s", validate)  # count-only checks use maxCount 0
 
     def test_result_keeps_both_damage_enchantments_and_inherited_identity(self):
         result = self.read("fuse_commit.mcfunction")
