@@ -1,4 +1,4 @@
-"""Wither Skull Hunt regression: guaranteed at 20 skull-free player kills."""
+"""Wither Skull Hunt regression: guaranteed at 10 skull-free player kills."""
 from pathlib import Path
 import unittest
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,7 +12,7 @@ class WitherSkullPityTests(unittest.TestCase):
                       "WitherSkeleton", "Items.WITHER_SKELETON_SKULL",
                       "event.getDrops().stream()", "event.getDrops().add(skull)",
                       "new ItemStack(Items.WITHER_SKELETON_SKULL)",
-                      "MAX_DRY_KILLS = 20", "onClone(PlayerEvent.Clone event)",
+                      "MAX_DRY_KILLS = 10", "onClone(PlayerEvent.Clone event)",
                       "getPersistentData().putInt(", "next(saved.getInt(COUNTER_KEY), vanillaSkull)"):
             self.assertIn(value, RULES)
         self.assertNotIn("event.getDrops().clear()", RULES)
@@ -23,14 +23,14 @@ class WitherSkullPityTests(unittest.TestCase):
                       "new Result(count, false)"):
             self.assertIn(value, RULES)
         for value in ("@GameTestHolder(ShatteredSeals.MOD_ID)",
-                      "twentiethDryPlayerKillGuaranteesExactlyOneSkull",
+                      "tenthDryPlayerKillGuaranteesExactlyOneSkull",
                       "vanillaSkullResetsStreakWithoutDuplicate",
                       "environmentalAndOtherMobDeathsDoNotCount",
                       "player.damageSources().playerAttack(player)",
                       "helper.succeed()"):
             self.assertIn(value, GAME)
         self.assertIn("MAX_DRY_KILLS ? 1 : 0", GAME)
-        self.assertIn("for (int i = 1; i <= 19; i++)", GAME)
+        self.assertIn("for (int i = 1; i <= 9; i++)", GAME)
 
 if __name__ == "__main__":
     unittest.main()

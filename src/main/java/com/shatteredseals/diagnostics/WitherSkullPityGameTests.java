@@ -23,7 +23,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class WitherSkullPityGameTests {
     @GameTest(template = "smugglers_den", timeoutTicks = 100)
-    public static void twentiethDryPlayerKillGuaranteesExactlyOneSkull(GameTestHelper helper) {
+    public static void tenthDryPlayerKillGuaranteesExactlyOneSkull(GameTestHelper helper) {
         var skeleton = EntityType.WITHER_SKELETON.create(helper.getLevel());
         if (skeleton == null) { helper.fail("Could not create Wither Skeleton"); return; }
         ServerPlayer player = testPlayer(helper);
@@ -65,7 +65,7 @@ public final class WitherSkullPityGameTests {
             return;
         }
 
-        for (int i = 1; i <= 19; i++) {
+        for (int i = 1; i <= 9; i++) {
             var emptyDrops = new ArrayList<ItemEntity>();
             WitherSkullPity.onDrops(new LivingDropsEvent(
                 skeleton, player.damageSources().playerAttack(player), emptyDrops, true));
@@ -74,7 +74,7 @@ public final class WitherSkullPityGameTests {
                 return;
             }
         }
-        if (player.getPersistentData().getInt(WitherSkullPity.COUNTER_KEY) != 19) {
+        if (player.getPersistentData().getInt(WitherSkullPity.COUNTER_KEY) != 9) {
             helper.fail("Dry streak did not advance after reset");
             return;
         }

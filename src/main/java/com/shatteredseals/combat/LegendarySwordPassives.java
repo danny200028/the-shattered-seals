@@ -48,6 +48,7 @@ public final class LegendarySwordPassives {
         if (custom == null) return;
         CompoundTag tag = custom.copyTag();
         String id = tag.getString("ss_weapon");
+        boolean sovereign = "shattered_sovereign".equals(id);
         int tier = switch (tag.getString("ss_tier")) {
             case "dormant" -> 1;
             case "awakened" -> 2;
@@ -55,17 +56,28 @@ public final class LegendarySwordPassives {
             default -> 0;
         };
         if (tier == 0) return;
-        for (Power power : POWERS) {
-            if (!power.id().equals(id)) continue;
+        Power selected = null;
+        if (sovereign) {
+            // One randomly selected inherited discipline per successful proc roll.
+            // Its original chance, cooldown and effect remain independent.
+            Power candidate = POWERS[player.getRandom().nextInt(POWERS.length)];
+            if (player.getRandom().nextFloat() < candidate.chance()) selected = candidate;
+        } else {
+            for (Power power : POWERS) if (power.id().equals(id)) selected = power;
+        }
+        if (selected == null) return;
+        {
+            Power power = selected;
             ServerLevel level = player.serverLevel();
             long now = level.getGameTime();
             String cooldown = "SSPassiveCooldown_" + id;
+            if (sovereign) cooldown = "SSPassiveCooldown_" + power.id();
             if (player.getPersistentData().getLong(cooldown) > now) return;
-            if (player.getRandom().nextFloat() >= power.chance()) return;
             // Reserve the cooldown BEFORE applying secondary damage, to prevent recursion.
             player.getPersistentData().putLong(cooldown, now + power.cooldownTicks());
             trigger(player, target, power.id(), tier);
-            player.getPersistentData().putBoolean("SSPassiveReadyPending_" + id, true);
+            if (sovereign) player.getPersistentData().putBoolean("SSPassiveReadyPending_" + power.id(), true);
+            else player.getPersistentData().putBoolean("SSPassiveReadyPending_" + id, true);
             player.displayClientMessage(Component.literal(
                 power.name() + " activated! Cooldown started: " + power.cooldownTicks() / 20
                 + " seconds.").withStyle(ChatFormatting.GOLD), false);

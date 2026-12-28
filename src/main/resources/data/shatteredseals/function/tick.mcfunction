@@ -139,3 +139,8 @@ scoreboard players enable @a ss_ebook
 execute as @a[scores={ss_ebook=1..}] run function shatteredseals:enchantments/shop
 # Native server handler securely consumes only a genuine duplicate, not the sole book.
 scoreboard players enable @a ss_ebook_recycle
+
+# One-time endgame Sovereign fusion trigger.
+scoreboard players enable @a ss_sov
+execute as @a[scores={ss_sov=1}] run function shatteredseals:sovereign/fuse
+scoreboard players set @a[scores={ss_sov=1..}] ss_sov 0
