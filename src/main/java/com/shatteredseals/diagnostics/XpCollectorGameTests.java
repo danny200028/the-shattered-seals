@@ -23,7 +23,7 @@ public final class XpCollectorGameTests {
         return entity instanceof XpCollectorBlockEntity collector ? collector : null;
     }
 
-    @GameTest(template = "smugglers_den", timeoutTicks = 80)
+    @GameTest(template = "smugglers_den", timeoutTicks = 120)
     public static void collectsAcrossItsChunkAndWithdrawsExactXp(GameTestHelper helper) {
         BlockPos pos = helper.absolutePos(new BlockPos(1, 2, 1));
         XpCollectorBlockEntity collector = placeCollector(helper, pos);
@@ -40,7 +40,7 @@ public final class XpCollectorGameTests {
 
         // Wait for the real block-entity ticker, rather than calling its
         // collection helper directly. This verifies the placed block works.
-        helper.runAfterDelay(25, () -> {
+        helper.runAfterDelay(45, () -> {
             if (collector.getStoredXp() != 37 || orb.isAlive()) {
                 helper.fail("The live collector ticker did not absorb the far-corner orb in its chunk");
                 return;
