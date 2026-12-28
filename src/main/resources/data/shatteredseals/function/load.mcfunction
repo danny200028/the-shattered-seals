@@ -219,3 +219,14 @@ scoreboard objectives add ss_ebook_recycle trigger
 
 # v1.0.57 proc message rate-limit
 scoreboard objectives add ss_proc_cd dummy
+
+# Endgame Sovereign fusion: world-global one-time guard and six identity counters.
+scoreboard objectives add ss_sov trigger
+scoreboard objectives add ss_sov_world dummy
+scoreboard objectives add ss_sov1 dummy
+scoreboard objectives add ss_sov2 dummy
+scoreboard objectives add ss_sov3 dummy
+scoreboard objectives add ss_sov4 dummy
+scoreboard objectives add ss_sov5 dummy
+scoreboard objectives add ss_sov6 dummy
+scoreboard objectives add ss_sovess dummy
