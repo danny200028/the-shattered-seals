@@ -230,4 +230,4 @@ scoreboard objectives add ss_sov4 dummy
 scoreboard objectives add ss_sov5 dummy
 scoreboard objectives add ss_sov6 dummy
 scoreboard objectives add ss_sovess dummy
-scoreboard players set #forged ss_sov_world 0
+execute unless score #forged ss_sov_world matches 1.. run scoreboard players set #forged ss_sov_world 0
