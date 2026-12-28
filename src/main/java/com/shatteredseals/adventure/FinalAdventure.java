@@ -634,7 +634,8 @@ public final class FinalAdventure {
             trophy.set(DataComponents.CUSTOM_NAME,
                 Component.literal("Unbound Warden | Sanctuary Centrepiece").withStyle(ChatFormatting.LIGHT_PURPLE));
             give(player, trophy);
-            say(player, "SECRET CHALLENGE COMPLETE! A unique cosmetic banner has been awarded.",
+            give(player, new ItemStack(ShatteredSeals.SOVEREIGN_ESSENCE.get()));
+            say(player, "SECRET CHALLENGE COMPLETE! The Sanctuary banner and a Sovereign Essence have been awarded.",
                 ChatFormatting.GOLD);
         }
     }
