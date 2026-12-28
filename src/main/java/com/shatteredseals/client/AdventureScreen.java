@@ -161,6 +161,9 @@ public final class AdventureScreen extends Screen {
             addRenderableWidget(Button.builder(Component.literal("Upgrade held relic"),
                 b -> perform("ss_upgrade", 1))
                 .bounds(x + 123, y + 163, 162, 23).build());
+            addRenderableWidget(Button.builder(Component.literal("Forge the Shattered Sovereign"),
+                b -> perform("ss_sov", 1))
+                .bounds(x + 91, y + 193, 226, 23).build());
         } else if (page == Page.JOURNAL) {
             addRenderableWidget(Button.builder(Component.literal("Mark next dungeon"),
                 b -> markDungeon())
@@ -587,9 +590,10 @@ public final class AdventureScreen extends Screen {
         line(graphics, "RELIC FORGE", x + 8, y + 77, 0xFFE4AF76);
         line(graphics, "1. Hold a Dormant or Awakened Warden Relic.", x + 8, y + 103, 0xFFE0E3EA);
         line(graphics, "2. Collect its required upgrade materials.", x + 8, y + 126, 0xFFE0E3EA);
-        line(graphics, "3. Use the button below to attempt an upgrade.", x + 8, y + 149, 0xFFE0E3EA);
-        line(graphics, "Materials are checked and consumed by the server.", x + 8, y + 203, 0xFF95C9AE);
-        line(graphics, "An invalid or unaffordable upgrade does not spend items.", x + 8, y + 223, 0xFFC6CBDF);
+        line(graphics, "3. Use Upgrade held relic to attempt an upgrade.", x + 8, y + 149, 0xFFE0E3EA);
+        line(graphics, "SOVEREIGN FUSION", x + 8, y + 226, 0xFFD5A7FF);
+        line(graphics, "Requires all six Ascended swords and 1 Sovereign Essence.", x + 8, y + 241, 0xFFC6CBDF);
+        line(graphics, "Consumes them permanently. Once per world.", x + 8, y + 255, 0xFFFFC58A);
     }
 
     private void renderMastery(GuiGraphics graphics, SkillSnapshot data, int x, int y) {
