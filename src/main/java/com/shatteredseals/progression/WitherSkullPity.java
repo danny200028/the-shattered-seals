@@ -17,7 +17,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /**
  * Wither Skull Hunt: vanilla skull loot (including Looting) stays unchanged.
- * After 20 player-killed Wither Skeletons without a skull, add one guaranteed
+ * After 10 player-killed Wither Skeletons without a skull, add one guaranteed
  * skull to the normal drops. A naturally dropped skull resets the streak.
  *
  * Progress is saved separately for each player through logout and respawn.
@@ -25,7 +25,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  */
 @EventBusSubscriber(modid = ShatteredSeals.MOD_ID)
 public final class WitherSkullPity {
-    public static final int MAX_DRY_KILLS = 20;
+    public static final int MAX_DRY_KILLS = 10;
     public static final String COUNTER_KEY = "SSWitherSkullDryKills";
 
     public record Result(int remainingDryKills, boolean addGuaranteedSkull) {}
